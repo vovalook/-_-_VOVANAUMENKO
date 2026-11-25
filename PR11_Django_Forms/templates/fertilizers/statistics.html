@@ -1,0 +1,42 @@
+{% extends 'fertilizers/base.html' %}
+{% block title %}Статистика каталога{% endblock %}
+{% block content %}
+<section class="panel">
+    <h2>Статистика каталога</h2>
+    <dl class="info-grid stats-grid">
+        <div><dt>Все рекомендации</dt><dd>{{ status_summary.total }}</dd></div>
+        <div><dt>Действуют</dt><dd>{{ status_summary.active }}</dd></div>
+        <div><dt>Отменены</dt><dd>{{ status_summary.cancelled }}</dd></div>
+        <div><dt>Завершены</dt><dd>{{ status_summary.completed }}</dd></div>
+    </dl>
+    <h3>Рекомендации по цветкам</h3>
+    <div class="table-scroll">
+        <table class="catalog-table">
+            <thead><tr><th>Цветок</th><th>Всего</th><th>Действуют</th><th>Отменены</th><th>Завершены</th></tr></thead>
+            <tbody>
+                {% for flower in by_flower %}
+                <tr><td>{{ flower.name }}</td><td>{{ flower.total }}</td><td>{{ flower.active }}</td><td>{{ flower.cancelled }}</td><td>{{ flower.completed }}</td></tr>
+                {% empty %}
+                <tr><td colspan="5">В справочнике пока нет цветов.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <h3>Удобрения по типам</h3>
+    {% if catalog_summary.quantity %}
+    <p class="muted">Средняя цена в каталоге {{ catalog_summary.average_price|floatformat:0 }} ₽.</p>
+    {% endif %}
+    <div class="table-scroll">
+        <table class="catalog-table">
+            <thead><tr><th>Тип</th><th>Количество</th><th>Средняя цена</th></tr></thead>
+            <tbody>
+                {% for item in by_type %}
+                <tr><td>{{ item.type }}</td><td>{{ item.quantity }}</td><td>{{ item.average_price|floatformat:0 }} ₽</td></tr>
+                {% empty %}
+                <tr><td colspan="3">В каталоге пока нет удобрений.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends 'fertilizers/base.html' %}
+{% block title %}Подбор удобрений{% endblock %}
+{% block content %}
+<section class="panel">
+    <div class="section-head">
+        <h2>Подбор удобрений</h2>
+        <p>Выберите удобрение по названию, типу или подходящему цветку.</p>
+    </div>
+    <form method="get" class="filters">
+        <input type="text" name="q" value="{{ query }}" placeholder="Например: роза, бутон, калийное">
+        <select name="type">
+            <option value="">Все типы</option>
+            {% for t in types %}
+            <option value="{{ t }}" {% if selected_type == t %}selected{% endif %}>{{ t }}</option>
+            {% endfor %}
+        </select>
+        <select name="sort" aria-label="Сортировка">
+            <option value="name" {% if selected_sort == 'name' %}selected{% endif %}>По названию</option>
+            <option value="price" {% if selected_sort == 'price' %}selected{% endif %}>Сначала дешевле</option>
+            <option value="price_desc" {% if selected_sort == 'price_desc' %}selected{% endif %}>Сначала дороже</option>
+            <option value="type" {% if selected_sort == 'type' %}selected{% endif %}>По типу</option>
+        </select>
+        <select name="flower" aria-label="Цветок с действующей рекомендацией">
+            <option value="">Все цветы</option>
+            {% for flower in flowers %}
+            <option value="{{ flower.pk }}" {% if selected_flower == flower.pk %}selected{% endif %}>{{ flower.name }}</option>
+            {% endfor %}
+        </select>
+        <input type="date" name="date" value="{{ selected_date|date:'Y-m-d' }}" aria-label="Дата применения">
+        <button type="submit">Показать</button>
+    </form>
+    <p class="muted">В каталоге {{ summary.quantity }} удобрений.
+        {% if summary.quantity %}Средняя цена {{ summary.average_price|floatformat:0 }} ₽.{% endif %}</p>
+    <div class="cards">
+        {% for item in items %}
+        <article class="card">
+            <div class="pill">{{ item.type }}</div>
+            <h3>{{ item.name }}</h3>
+            <div class="muted">Подходит для: {{ item.flowers_text|default:'Нет действующих рекомендаций' }}</div>
+            <dl>
+                <div><dt>Сезон</dt><dd>{{ item.season }}</dd></div>
+                <div><dt>Дозировка</dt><dd>{{ item.dosage }}</dd></div>
+                <div><dt>Эффект</dt><dd>{{ item.effect }}</dd></div>
+            </dl>
+            <div class="card-bottom">
+                <span class="price">{{ item.price }} ₽</span>
+                <a class="more" href="{{ item.get_absolute_url }}">Подробнее</a>
+            </div>
+        </article>
+        {% empty %}
+        <p>По вашему запросу ничего не найдено.</p>
+        {% endfor %}
+    </div>
+    {% include 'fertilizers/pagination.html' %}
+</section>
+{% endblock %}

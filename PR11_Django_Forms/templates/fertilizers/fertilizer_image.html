@@ -1,0 +1,16 @@
+{% extends 'fertilizers/base.html' %}
+{% block title %}Изображение удобрения{% endblock %}
+{% block content %}
+<section class="panel form-panel">
+    <a class="back-link" href="{{ item.get_absolute_url }}">← К карточке удобрения</a>
+    <div class="section-head">
+        <h2>Изображение удобрения</h2>
+        <p>{{ item.name }} · файл размером до 5 МБ.</p>
+    </div>
+    <form method="post" enctype="multipart/form-data" class="edit-form">
+        {% csrf_token %}
+        {% include 'fertilizers/form_fields.html' %}
+        <button type="submit" class="button">Сохранить изображение</button>
+    </form>
+</section>
+{% endblock %}
