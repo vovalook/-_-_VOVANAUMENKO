@@ -1,0 +1,14 @@
+{% extends 'fertilizers/base.html' %}
+{% block title %}Рекомендация по подкормке{% endblock %}
+{% block content %}
+<section class="panel">
+    <a class="back-link" href="{% url 'recommendations' %}">← Назад к рекомендациям</a>
+    <h2>{{ recommendation.fertilizer.name }} · {{ recommendation.flower.name }}</h2>
+    <dl class="info-grid">
+        <div><dt>Статус</dt><dd>{{ recommendation.get_status_display }}</dd></div>
+        <div><dt>Дата применения</dt><dd>{{ recommendation.application_date|date:'d.m.Y'|default:'Любой день' }}</dd></div>
+        <div><dt>Дозировка</dt><dd>{{ recommendation.fertilizer.dosage }}</dd></div>
+    </dl>
+    <a class="more" href="{{ recommendation.fertilizer.get_absolute_url }}">Карточка удобрения</a>
+</section>
+{% endblock %}

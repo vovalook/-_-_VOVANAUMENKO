@@ -1,0 +1,54 @@
+{% extends 'fertilizers/base.html' %}
+{% block title %}Рекомендации по подкормке{% endblock %}
+{% block content %}
+<section class="panel">
+    <h2>Рекомендации по подкормке</h2>
+    <form method="get" class="filters">
+        <select name="status" aria-label="Статус">
+            <option value="all" {% if selected_status == 'all' %}selected{% endif %}>Все статусы</option>
+            {% for code, label in statuses %}
+            <option value="{{ code }}" {% if selected_status == code %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <select name="flower" aria-label="Цветок">
+            <option value="">Все цветы</option>
+            {% for flower in flowers %}
+            <option value="{{ flower.pk }}" {% if selected_flower == flower.pk %}selected{% endif %}>{{ flower.name }}</option>
+            {% endfor %}
+        </select>
+        <select name="fertilizer" aria-label="Удобрение">
+            <option value="">Все удобрения</option>
+            {% for fertilizer in fertilizers %}
+            <option value="{{ fertilizer.pk }}" {% if selected_fertilizer == fertilizer.pk %}selected{% endif %}>{{ fertilizer.name }}</option>
+            {% endfor %}
+        </select>
+        <input type="date" name="date" value="{{ selected_date|date:'Y-m-d' }}" aria-label="Дата применения">
+        <select name="sort" aria-label="Сортировка">
+            <option value="fertilizer" {% if selected_sort == 'fertilizer' %}selected{% endif %}>По удобрению</option>
+            <option value="flower" {% if selected_sort == 'flower' %}selected{% endif %}>По цветку</option>
+            <option value="date" {% if selected_sort == 'date' %}selected{% endif %}>Сначала ранние даты</option>
+            <option value="date_desc" {% if selected_sort == 'date_desc' %}selected{% endif %}>Сначала поздние даты</option>
+        </select>
+        <button type="submit">Показать</button>
+    </form>
+    <p class="muted">Рекомендации без даты подходят для любого дня. Найдено: {{ page_obj.paginator.count }}.</p>
+    <div class="table-scroll">
+        <table class="catalog-table">
+            <thead><tr><th>Удобрение</th><th>Цветок</th><th>Статус</th><th>Дата</th></tr></thead>
+            <tbody>
+                {% for item in page_obj %}
+                <tr>
+                    <td><a href="{% url 'recommendation_detail' item.pk %}">{{ item.fertilizer_name }}</a></td>
+                    <td>{{ item.flower_name }}</td>
+                    <td>{{ item.status_label }}</td>
+                    <td>{{ item.application_date|date:'d.m.Y'|default:'Любой день' }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4">Подходящих рекомендаций нет.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include 'fertilizers/pagination.html' %}
+</section>
+{% endblock %}
