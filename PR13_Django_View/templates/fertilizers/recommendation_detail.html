@@ -1,0 +1,24 @@
+{% extends 'fertilizers/base.html' %}
+{% block content %}
+<section class="panel">
+    <a class="back-link" href="{% url 'recommendations' %}">← Назад к рекомендациям</a>
+    <h2>{{ recommendation.fertilizer.name }} · {{ recommendation.flower.name }}</h2>
+    <dl class="info-grid">
+        {% if recommendation.author %}<div><dt>Автор</dt><dd>{{ recommendation.author }}</dd></div>{% endif %}
+        <div><dt>Статус</dt><dd>{{ recommendation.get_status_display }}</dd></div>
+        <div><dt>Дата применения</dt><dd>{{ recommendation.application_date|date:'d.m.Y'|default:'Любой день' }}</dd></div>
+        <div><dt>Дозировка</dt><dd>{{ recommendation.fertilizer.dosage }}</dd></div>
+    </dl>
+    {% if recommendation.note %}<p>{{ recommendation.note }}</p>{% endif %}
+    <div class="form-actions">
+        <a class="more" href="{{ recommendation.fertilizer.get_absolute_url }}">Карточка удобрения</a>
+        {% if recommendation.status == 'active' %}
+        <a class="button" href="{% url 'recommendation_edit' recommendation.pk %}">Редактировать</a>
+        <form method="post" action="{% url 'recommendation_cancel' recommendation.pk %}">
+            {% csrf_token %}
+            <button class="more cancel-button" type="submit">Отменить рекомендацию</button>
+        </form>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

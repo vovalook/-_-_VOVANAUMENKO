@@ -1,0 +1,20 @@
+{% extends 'fertilizers/base.html' %}
+{% block content %}
+<section class="panel form-panel">
+    <a class="back-link" href="{% url 'recommendations' %}">← К рекомендациям</a>
+    <div class="section-head">
+        <h2>{{ title }}</h2>
+        <p>Выберите цветок, удобрение и дату подкормки.</p>
+    </div>
+    <form method="post" class="edit-form" novalidate>
+        {% csrf_token %}
+        {% include 'fertilizers/form_fields.html' %}
+        <div class="form-actions">
+            <button type="submit" class="button">Сохранить</button>
+            {% if recommendation %}
+            <a class="more" href="{% url 'recommendation_detail' recommendation.pk %}">К карточке</a>
+            {% endif %}
+        </div>
+    </form>
+</section>
+{% endblock %}

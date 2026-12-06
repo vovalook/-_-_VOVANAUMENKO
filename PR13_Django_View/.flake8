@@ -1,0 +1,4 @@
+[flake8]
+max-line-length = 110
+extend-exclude = .venv,venv,__pycache__,db.sqlite3
+ignore = E501,W503

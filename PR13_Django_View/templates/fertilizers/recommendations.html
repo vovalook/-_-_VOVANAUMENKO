@@ -1,0 +1,35 @@
+{% extends 'fertilizers/base.html' %}
+{% block content %}
+<section class="panel">
+    <h2>{{ title }}</h2>
+    <div class="form-actions">
+        <a class="button" href="{% url 'recommendation_create' %}">Новая рекомендация</a>
+    </div>
+    <form method="get" class="filter-form" novalidate>
+        {% include 'fertilizers/form_fields.html' %}
+        <div class="form-actions">
+            <button class="button" type="submit">Показать</button>
+            <a class="more" href="{% url 'recommendations' %}">Сбросить</a>
+        </div>
+    </form>
+    <p class="muted">Рекомендации без даты подходят для любого дня. Действующих во всём каталоге: {{ active_count }}. Найдено: {{ page_obj.paginator.count }}.</p>
+    <div class="table-scroll">
+        <table class="catalog-table">
+            <thead><tr><th>Удобрение</th><th>Цветок</th><th>Статус</th><th>Дата</th></tr></thead>
+            <tbody>
+                {% for item in page_obj %}
+                <tr>
+                    <td><a href="{% url 'recommendation_detail' item.pk %}">{{ item.fertilizer_name }}</a></td>
+                    <td>{{ item.flower_name }}</td>
+                    <td>{{ item.status_label }}</td>
+                    <td>{{ item.application_date|date:'d.m.Y'|default:'Любой день' }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4">Подходящих рекомендаций нет.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include 'fertilizers/pagination.html' %}
+</section>
+{% endblock %}
