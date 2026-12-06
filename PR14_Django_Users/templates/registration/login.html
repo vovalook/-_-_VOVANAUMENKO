@@ -1,0 +1,11 @@
+{% extends 'registration/account.html' %}
+{% block title %}Вход{% endblock %}
+{% block heading %}Вход{% endblock %}
+{% block account_content %}
+<form method="post" class="edit-form">
+    {% csrf_token %}
+    {% include 'fertilizers/form_fields.html' %}
+    <button class="button" type="submit">Войти</button>
+</form>
+<p><a href="{% url 'password_reset' %}">Забыли пароль?</a> · <a href="{% url 'register' %}">Регистрация</a></p>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'registration/account.html' %}
+{% block title %}Мой профиль{% endblock %}
+{% block heading %}Мой профиль{% endblock %}
+{% block account_content %}
+<p>Логин: <strong>{{ user.username }}</strong></p>
+<form method="post" class="edit-form">
+    {% csrf_token %}
+    {% include 'fertilizers/form_fields.html' %}
+    <button class="button" type="submit">Сохранить</button>
+</form>
+<p><a href="{% url 'password_change' %}">Изменить пароль</a></p>
+{% endblock %}
